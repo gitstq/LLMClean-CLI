@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "llmclean-cli"
+version = "1.0.0"
+description = "轻量级终端LLM输出智能清洗与结构化引擎"
+description_en = "Lightweight Terminal LLM Output Intelligent Cleaning & Structuring Engine"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "LLMClean Team"},
+]
+keywords = ["llm", "clean", "cli", "text-processing", "structured-extraction"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing",
+    "Topic :: Utilities",
+    "Typing :: Typed",
+]
+
+[project.scripts]
+llmclean = "llmclean.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/llmclean/llmclean-cli"
+Repository = "https://github.com/llmclean/llmclean-cli"
+Issues = "https://github.com/llmclean/llmclean-cli/issues"
+
+[tool.setuptools.packages.find]
+include = ["llmclean*"]
+
+[tool.pytest.ini_options]
+testpaths = ["llmclean/tests"]
+python_files = ["test_*.py"]
+
+[tool.coverage.run]
+source = ["llmclean"]
+omit = ["llmclean/tests/*"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
